@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Listing price advisor</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Listing price advisor</h1>
+      <p id="info">Loading</p>
+    </header>
+
+    <main class="layout">
+      <section class="card input">
+        <div class="switch">
+          <button type="button" data-tool="generator" aria-pressed="true">Price generator</button>
+          <button type="button" data-tool="advisor" aria-pressed="false">Pricing advisor</button>
+        </div>
+
+        <form id="generator-form">
+          <p class="hint">A first price for a new listing.</p>
+          <div class="samples" id="generator-samples"></div>
+          <label>Title <input id="title" autocomplete="off" maxlength="300" required></label>
+          <label>
+            Description
+            <textarea id="description" rows="5" maxlength="5000"></textarea>
+          </label>
+          <label>Category <select id="category"><option value="">From similar listings</option></select></label>
+          <button class="primary" type="submit">Get a price</button>
+        </form>
+
+        <form id="advisor-form" hidden>
+          <p class="hint">Keep, lower or raise the price of an active listing.</p>
+          <div class="samples" id="advisor-samples"></div>
+          <label>Listing ID <input id="listing-id" autocomplete="off" required></label>
+          <button class="primary" type="submit">Get advice</button>
+        </form>
+      </section>
+
+      <section class="results" aria-live="polite">
+        <article class="card">
+          <h2 id="headline">Pick a sample or fill in the form</h2>
+          <p class="price" id="price" hidden></p>
+          <dl class="facts" id="facts"></dl>
+          <p id="text"></p>
+          <ul id="reasons"></ul>
+          <p class="note" id="note" hidden></p>
+        </article>
+
+        <article class="card" id="factors-card" hidden>
+          <h3>What moved the price</h3>
+          <ul class="factors" id="factors"></ul>
+        </article>
+
+        <article class="card" id="table-card" hidden>
+          <h3>Similar listings</h3>
+          <div class="table">
+            <table>
+              <thead><tr><th>Listing</th><th>Status</th><th>Price</th><th>Similarity</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
